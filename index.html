@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="normal" data-draft="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Bringing Water Up the Mountain</title>
+<link rel="stylesheet" href="css/output.css">
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/device.js"></script>
+<script src="js/i18n.js"></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
+
+<!-- Slides are numbered by their order on the page. Links between slides use data-id, so the
+     numbers stay right if a slide is added or moved. Korean text for every data-i18n key is in js/i18n.js. -->
+<main class="deck" id="deck">
+
+<!-- ============ Cover ============ -->
+<section class="slide" data-slide="1" data-id="cover" data-title="Cover">
+  <div class="slide-inner cover-inner">
+    <div class="cover-art" aria-hidden="true">
+      <svg class="cover-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet">
+        <path class="ground" d="M0 300V272H120L190 214L250 150L300 84H352L400 124V300Z"/>
+        <rect class="river" x="40" y="272" width="44" height="7"/>
+        <g transform="translate(306 66) scale(0.72)" fill="#123B5C">
+          <path d="M0 22V10L9 3L18 10V22Z"/><path d="M24 22V8L34 0L44 8V22Z" opacity=".8"/><path d="M50 22V11L58 5L66 11V22Z" opacity=".65"/>
+        </g>
+        <path class="flow" data-part="cover-flow" pathLength="1" d="M16 266H118L188 208L248 144L294 82"/>
+        <circle class="cover-st" data-part="cover-st" cx="16" cy="266" r="6.5"/>
+        <circle class="cover-st" data-part="cover-st" cx="188" cy="208" r="6.5"/>
+        <circle class="cover-st" data-part="cover-st" cx="294" cy="82" r="6.5"/>
+      </svg>
+    </div>
+    <div class="cover-text">
+      <h1 class="title-hero" data-i18n="cover.title">Bringing Water Up the Mountain</h1>
+      <p class="title-sub" data-i18n="cover.sub">A Multi-Stage Pumped Water Supply for a Mountain Village in Timor-Leste, Funded by People from Suco <span data-bind="location.suco" data-ph="Suco"></span> Working in South Korea, Donors and the Government of Timor-Leste (BTL)</p>
+      <div class="cover-by">
+        <p class="cover-name"><span data-bind="meta.presenter" data-ph="name"></span></p>
+        <p class="cover-place"><span data-i18n="cover.place">South Korea</span>, <span data-bind="meta.date" data-fmt="date"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Title ============ -->
+<section class="slide" data-slide="2" data-id="title" data-title="Title">
+  <div class="slide-inner s1-inner">
+    <div class="flex flex-col gap-[0.5em] short:gap-1 4xl:gap-[0.7em]">
+      <h1 class="title-hero" data-i18n="cover.title">Bringing Water Up the Mountain</h1>
+      <p class="title-sub" data-i18n="cover.sub">A Multi-Stage Pumped Water Supply for a Mountain Village in Timor-Leste, Funded by People from Suco <span data-bind="location.suco" data-ph="Suco"></span> Working in South Korea, Donors and the Government of Timor-Leste (BTL)</p>
+    </div>
+    <div class="slide-body diagram-wrap flex-1 min-h-[9rem]">
+      <div class="diagram" data-diagram="system" data-state="empty"></div>
+    </div>
+    <div class="s1-meta s-small flex flex-col gap-0.5 text-navy-soft">
+      <p class="m-0 text-navy font-semibold" data-i18n="title.loc">Village: <span data-bind="location.village" data-ph="name"></span> · Suco: <span data-bind="location.suco" data-ph="name"></span> · Municipality: <span data-bind="location.municipality" data-ph="name"></span>, Timor-Leste</p>
+      <p class="m-0 draft-only italic" data-i18n="title.draft">Items in [square brackets] are data still to be filled in. No local figures or prices have been assumed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ The Problem ============ -->
+<section class="slide" data-slide="3" data-id="problem" data-title="The Problem">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="problem.h">The Problem</h2>
+    <div class="slide-body grid gap-[clamp(0.75rem,3vmin,3rem)] landscape:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] portrait:grid-rows-[minmax(7rem,0.8fr)_auto]">
+      <ul class="bullets self-start portrait:order-2">
+        <li data-i18n="problem.b1"><span data-bind="location.village" data-ph="Village name"></span> sits near the top of a mountain and has <strong>no water source of its own</strong>: no spring, river or well.</li>
+        <li class="fragment" data-fragment="1" data-i18n="problem.b2">The nearest reliable source is in <strong>another village at the foot of the same mountain</strong>, on the other side of a river.</li>
+        <li class="fragment" data-fragment="2" data-i18n="problem.b3">Gravity can't help, because the water is <em>below</em> the people who need it.</li>
+        <li class="fragment" data-fragment="3" data-i18n="problem.b4">Today, families <span data-bind="village.currentWaterAccess" data-ph="describe how they get water now: walking down and carrying containers? How long does it take?"></span></li>
+      </ul>
+      <div class="min-h-0 portrait:order-1 flex items-center justify-center">
+        <svg class="scene" viewBox="0 0 400 300" role="img" aria-label="The village sits near the mountain top; the water source is in another village at the foot of the mountain, across a river.">
+          <path class="ground" d="M0 300V262H70L74 270H122L126 262H150L250 70H330L400 150V300Z"/>
+          <rect class="river" x="72" y="262" width="52" height="8"/>
+          <g transform="translate(262 46)" fill="#123B5C">
+            <path d="M0 22V10L9 3L18 10V22Z"/><path d="M24 22V8L34 0L44 8V22Z" opacity=".8"/><path d="M50 22V11L58 5L66 11V22Z" opacity=".65"/>
+          </g>
+          <text class="scene-label" x="296" y="18" text-anchor="middle" data-i18n="problem.sv1">Village</text>
+          <text class="scene-label-soft" x="296" y="36" text-anchor="middle" data-i18n="problem.sv2">no spring, river or well</text>
+          <g transform="translate(14 238)"><rect class="tank-shell" width="34" height="24" stroke="#123B5C" stroke-width="2"/><rect width="34" height="24" fill="#1F77B4" opacity=".85"/></g>
+          <text class="scene-label" x="8" y="226" data-i18n="problem.sv3">Water source</text>
+          <text class="scene-label-soft" x="98" y="292" text-anchor="middle" data-i18n="problem.sv4">river</text>
+          <path class="cross-path" d="M60 236C120 200 190 150 252 86" fill="none" stroke="#9CC9EA" stroke-width="3" stroke-dasharray="6 6"/>
+          <path class="drop" data-part="drop" d="M200 120c0 0-9 11-9 17a9 9 0 0 0 18 0c0-6-9-17-9-17z" opacity="0"/>
+          <g class="cross" data-part="cross"><path d="M140 140L180 180M180 140L140 180"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <aside class="notes" data-i18n="problem.notes">Lead with the human side. Who carries the water, how far, and how many times a day.</aside>
+</section>
+
+<!-- ============ Why This Matters in Timor-Leste ============ -->
+<section class="slide" data-slide="4" data-id="context" data-title="Why This Matters in Timor-Leste">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="context.h">Why This Matters in Timor-Leste</h2>
+    <div class="slide-body grid gap-[clamp(0.75rem,3vmin,3rem)] landscape:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+      <ul class="bullets">
+        <li data-i18n="context.b1">Rural water access in Timor-Leste trails the cities. A 2018 World Bank water-sector assessment reported improved water supply access of about 91% in urban areas, compared with about 60% in rural areas. <a class="cite" data-src="1">[1]</a></li>
+        <li class="fragment" data-fragment="1" data-i18n="context.b2">Even where rural systems are built, keeping them running has historically been difficult; a 2016 social audit of rural water services names weak sustainability as a recurring problem. <a class="cite" data-src="2">[2]</a></li>
+        <li class="fragment" data-fragment="2" data-i18n="context.b3">Most rural systems in hilly terrain rely on gravity, which only works when the source is <strong>above</strong> the community. <a class="cite" data-src="3">[3]</a> Our situation is the reverse.</li>
+      </ul>
+      <div class="flex flex-col gap-[clamp(0.75rem,3vmin,2.5rem)] justify-center min-w-0">
+        <figure class="m-0 flex flex-col gap-2">
+          <figcaption class="s-small text-navy-soft" data-i18n="context.cap">Improved water supply access, Timor-Leste, 2018 <a class="cite" data-src="1">[1]</a></figcaption>
+          <div class="bars" role="img" aria-label="Urban about 91 percent, rural about 60 percent">
+            <div class="bar-row"><span class="bar-label" data-i18n="context.urban">Urban</span><div class="bar-track"><div class="bar-fill" data-part="bar-urban" style="--w:91%"><span data-count-to="91" data-suffix="%">91%</span></div></div></div>
+            <div class="bar-row"><span class="bar-label" data-i18n="context.rural">Rural</span><div class="bar-track"><div class="bar-fill rural" data-part="bar-rural" style="--w:60%"><span data-count-to="60" data-suffix="%">60%</span></div></div></div>
+          </div>
+        </figure>
+        <div class="gravity-pair fragment is-mobile:hidden" data-fragment="2">
+          <figure>
+            <svg viewBox="0 0 160 110" aria-hidden="true">
+              <path class="ground" d="M0 110V100L60 30H80L160 100V110Z"/>
+              <rect x="58" y="12" width="22" height="18" fill="#1F77B4" stroke="#123B5C" stroke-width="2"/>
+              <path d="M84 36L128 82" stroke="#1F77B4" stroke-width="4" stroke-linecap="round"/><path d="M118 82H130V70" stroke="#1F77B4" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M128 98V90L135 85L142 90V98Z" fill="#123B5C"/>
+            </svg>
+            <figcaption data-i18n="context.g1">Source above: gravity works <a class="cite" data-src="3">[3]</a></figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 160 110" aria-hidden="true">
+              <path class="ground" d="M0 110V100L60 30H80L160 100V110Z"/>
+              <path d="M62 30V22L70 16L78 22V30Z" fill="#123B5C"/>
+              <rect x="122" y="84" width="22" height="16" fill="#1F77B4" stroke="#123B5C" stroke-width="2"/>
+              <path d="M118 84L86 46" stroke="#9CC9EA" stroke-width="4" stroke-dasharray="5 5" stroke-linecap="round"/>
+              <path d="M94 54l14 14M108 54L94 68" stroke="#B42318" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <figcaption data-i18n="context.g2">Our situation: source below</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Our Goal ============ -->
+<section class="slide" data-slide="5" data-id="goal" data-title="Our Goal">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="goal.h">Our Goal</h2>
+    <div class="slide-body grid gap-[clamp(0.75rem,3vmin,3rem)] landscape:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+      <ul class="bullets">
+        <li data-i18n="goal.b1">Get safe, reliable water <strong>to</strong> the village, close to every household.</li>
+        <li class="fragment" data-fragment="1" data-i18n="goal.b2">Minimum target, from the Sphere humanitarian standard: at least <strong>15 litres per person per day</strong> for drinking, cooking and personal hygiene, with up to <strong>20 litres</strong> targeted in harder conditions. <a class="cite" data-src="4">[4]</a></li>
+        <li class="fragment" data-fragment="3" data-i18n="goal.b3">Sphere treats 15 L as a floor, never a maximum, so the long-term aim should be higher. <a class="cite" data-src="4">[4]</a></li>
+      </ul>
+      <div class="fragment flex flex-col gap-3 items-start landscape:items-center justify-center" data-fragment="1" data-keep>
+        <div class="bottles" data-part="bottles" role="img" aria-label="15 litres per person per day minimum, up to 20 litres in harder conditions"></div>
+        <div class="bottle-legend">
+          <span data-i18n="goal.l1"><i style="background:#1F77B4"></i>15 L per person per day: minimum</span>
+          <span class="fragment" data-fragment="2" data-i18n="goal.l2"><i style="background:#9CC9EA"></i>+5 L: up to 20 L in harder conditions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ The Solution ============ -->
+<section class="slide" data-slide="6" data-id="solution" data-title="The Solution: Three-Stage Pumping System">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="solution.h">The Solution: Three-Stage Pumping System</h2>
+    <p class="s-lead" data-i18n="solution.lead">Water climbs the mountain in <strong>three stages</strong>, with storage at each step:</p>
+    <div class="slide-body s5-grid">
+      <div class="diagram-wrap min-h-0">
+        <div class="diagram" data-diagram="system" data-state="empty"></div>
+      </div>
+      <div class="s5-info flex flex-col gap-[clamp(0.4rem,1.6vmin,1.25rem)] min-w-0">
+        <table class="tbl s5-table">
+          <thead><tr><th data-i18n="solution.th1">Stage</th><th data-i18n="solution.th2">Location</th><th data-i18n="solution.th3">Equipment</th><th data-i18n="solution.th4">Job</th></tr></thead>
+          <tbody>
+            <tr data-stage="1"><td data-i18n="solution.r1c1"><strong>1. Intake</strong></td><td data-i18n="solution.r1c2">Water source (lower village)</td><td data-i18n="solution.r1c3">1 motor pump</td><td data-i18n="solution.r1c4">Lift water from the source, across the river, to the mid-mountain station</td></tr>
+            <tr data-stage="2"><td data-i18n="solution.r2c1"><strong>2. Relay</strong></td><td data-i18n="solution.r2c2">Middle of the mountain</td><td data-i18n="solution.r2c3">2 × 5,000 L tanks + 2 motor pumps</td><td data-i18n="solution.r2c4">Store water, then push it up to the top</td></tr>
+            <tr data-stage="3"><td data-i18n="solution.r3c1"><strong>3. Village</strong></td><td data-i18n="solution.r3c2">Village at the top</td><td data-i18n="solution.r3c3">15,000 L tank + 3 motor pumps</td><td data-i18n="solution.r3c4">Store and distribute to households</td></tr>
+          </tbody>
+        </table>
+        <ol class="stage-cards s5-cards">
+          <li class="stage-card" data-stage="1"><div class="sc-head" data-i18n="solution.c1h">1. Intake: water source (lower village)</div><div class="sc-body" data-i18n="solution.c1b">1 motor pump. Lift water from the source, across the river, to the mid-mountain station</div></li>
+          <li class="stage-card" data-stage="2"><div class="sc-head" data-i18n="solution.c2h">2. Relay: middle of the mountain</div><div class="sc-body" data-i18n="solution.c2b">2 × 5,000 L tanks + 2 motor pumps. Store water, then push it up to the top</div></li>
+          <li class="stage-card" data-stage="3"><div class="sc-head" data-i18n="solution.c3h">3. Village: village at the top</div><div class="sc-body" data-i18n="solution.c3b">15,000 L tank + 3 motor pumps. Store and distribute to households</div></li>
+        </ol>
+        <p class="totals m-0 fragment" data-fragment="4" data-i18n="solution.totals"><strong>Totals:</strong> <span class="hero-inline" data-count-to="6">6</span> motor pumps · <span class="hero-inline" data-count-to="25000">25,000</span> L of storage (2 × 5,000 L + 15,000 L)</p>
+      </div>
+    </div>
+    <span class="hidden" data-fragment="1"></span><span class="hidden" data-fragment="2"></span><span class="hidden" data-fragment="3"></span>
+  </div>
+  <aside class="notes" data-i18n="solution.notes">This is the core slide. Walk the audience along the pipeline from the river to the village.</aside>
+</section>
+
+<!-- ============ Why Stages ============ -->
+<section class="slide" data-slide="7" data-id="stages" data-title="Why Stages Instead of One Big Pump?">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="stages.h">Why Stages Instead of One Big Pump?</h2>
+    <div class="slide-body grid gap-[clamp(0.75rem,3vmin,3rem)] landscape:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] portrait:grid-rows-[auto_minmax(6rem,1fr)]">
+      <ul class="bullets self-start">
+        <li class="fragment" data-fragment="1" data-i18n="stages.b1">Splitting a large height into steps keeps each pump's lift and pipe pressure manageable, so smaller, cheaper and easier-to-repair pumps can be used.</li>
+        <li class="fragment" data-fragment="2" data-i18n="stages.b2">This is an established engineering approach: booster pumping stations are commonly placed in hilly or elevated regions and along long transmission pipelines. <a class="cite" data-src="5">[5]</a></li>
+        <li class="fragment" data-fragment="3" data-i18n="stages.b3">Real-world example: a utility in the UAE serving an area about 450 m above its main pumping station placed a water storage tank at each of three intermediate pumping stations, the same idea as our mid-mountain station at a larger scale. <a class="cite" data-src="6">[6]</a></li>
+        <li class="fragment" data-fragment="4" data-i18n="stages.b4">The tanks between stages act as a <strong>buffer</strong>: if a pump stops briefly, the village is not cut off immediately.</li>
+      </ul>
+      <div class="flex flex-col gap-3 min-h-0 justify-center">
+        <svg class="stairs min-h-0" viewBox="0 0 400 300" role="img" aria-label="One big pump lifting the full height, compared with three smaller stages with a tank at each step.">
+          <path class="st-ground" d="M0 300V280L380 30H400V300Z"/>
+          <g data-part="one-pump">
+            <path class="st-arrow" d="M44 262L340 64"/><path class="st-arrow" d="M318 64H342V88"/>
+            <circle class="st-pump" cx="34" cy="268" r="11"/>
+            <text x="24" y="150" data-i18n="stages.sv1">One big pump</text>
+          </g>
+          <g data-part="steps" opacity="0">
+            <path class="st-step" data-part="step-path" d="M34 268H112V208H210V140H306V72H360" pathLength="1"/>
+            <rect class="st-tank" x="98" y="184" width="22" height="24"/><rect class="st-tank" x="196" y="116" width="22" height="24"/><rect class="st-tank" x="292" y="48" width="22" height="24"/>
+            <circle class="st-pump" cx="34" cy="268" r="10"/><circle class="st-pump" cx="130" cy="202" r="9"/><circle class="st-pump" cx="228" cy="134" r="9"/>
+            <text x="170" y="262" data-i18n="stages.sv2">Three stages, with storage</text>
+          </g>
+        </svg>
+        <div class="case-card fragment is-mobile:hidden" data-fragment="3">
+          <div class="s-small font-semibold" data-i18n="stages.case">UAE case study <a class="cite" data-src="6">[6]</a></div>
+          <div class="case-figs s-small">
+            <span class="case-fig" data-i18n="stages.caseA">about <b data-count-to="450" data-suffix=" m">450 m</b> above the main pumping station</span>
+            <span class="case-fig" data-i18n="stages.caseB"><b data-count-to="3">3</b> intermediate stations, each with a storage tank</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Built-in Reliability ============ -->
+<section class="slide" data-slide="8" data-id="reliability" data-title="Built-in Reliability">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="reliability.h">Built-in Reliability</h2>
+    <div class="slide-body grid gap-[clamp(0.75rem,3vmin,3rem)] landscape:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+      <ul class="bullets">
+        <li data-i18n="reliability.b1"><strong>Mid-station: 2 pumps.</strong> One can run while the other is on standby or under repair. <span data-bind="system.midPumpMode" data-ph="To confirm: will they run together or alternate?"></span></li>
+        <li class="fragment" data-fragment="1" data-i18n="reliability.b2"><strong>Village: 3 pumps.</strong> Same principle, so distribution continues if one pump fails.</li>
+        <li class="fragment" data-fragment="2" data-i18n="reliability.b3"><strong>Storage as backup:</strong> the village tank holds water for days, not hours <span class="whitespace-nowrap">(see <a class="slide-ref" data-ref="storage"></a>)</span>.</li>
+        <li class="fragment" data-fragment="3" data-i18n="reliability.b4"><strong>Automatic level control:</strong> float switches or level sensors start and stop pumps. Without them, a pump can send too much water and overflow the next tank, or too little and leave the final tank short. The UAE system above uses central level monitoring for exactly this reason. <a class="cite" data-src="6">[6]</a></li>
+      </ul>
+      <div class="flex flex-col gap-3 min-w-0">
+        <div class="pump-demo" data-widget="pump-demo">
+          <p class="m-0 s-small text-navy-soft pump-hint" data-i18n="reliability.hint">Demo: click or tap a running pump to make it fail.</p>
+          <div class="station" data-station="mid">
+            <div class="station-name" data-i18n="reliability.mid">Mid-mountain station: 2 pumps</div>
+            <div class="pump-row"></div>
+            <div class="station-status" aria-live="polite"></div>
+          </div>
+          <div class="station" data-station="village">
+            <div class="station-name" data-i18n="reliability.village">Village: 3 pumps</div>
+            <div class="pump-row"></div>
+            <div class="station-status" aria-live="polite"></div>
+          </div>
+          <div class="pump-legend" data-i18n="reliability.legend"><span>● Running</span><span>◌ Standby</span><span>✕ Failed</span></div>
+        </div>
+        <div class="fragment flex items-center gap-3 is-mobile:hidden short:hidden" data-fragment="3">
+          <svg class="float-tank" viewBox="0 0 200 130" role="img" aria-label="Tank filling up to the float switch, which then stops the pump">
+            <rect class="ft-shell" x="10" y="10" width="110" height="110" rx="4"/>
+            <rect class="ft-water" data-part="ft-water" x="12" y="12" width="106" height="106"/>
+            <line class="ft-line" x1="10" y1="30" x2="150" y2="30"/>
+            <rect class="ft-float" data-part="ft-float" x="92" y="98" width="16" height="12" rx="3"/>
+            <text x="126" y="24" data-i18n="reliability.float">Float switch</text>
+          </svg>
+          <p class="m-0 s-small" aria-live="polite" data-i18n="reliability.pump">Pump: <strong data-part="ft-status">running</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ How Much Water Can We Store? ============ -->
+<section class="slide" data-slide="9" data-id="storage" data-title="How Much Water Can We Store?">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="storage.h">How Much Water Can We Store?</h2>
+    <div class="slide-body grid gap-[clamp(0.75rem,3vmin,3rem)] landscape:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] content-start">
+      <div class="flex flex-col gap-[clamp(0.4rem,1.8vmin,1.5rem)] min-w-0">
+        <p class="m-0 s8-intro" data-i18n="storage.intro">Using only our own tank sizes and the Sphere standard:</p>
+        <div class="s8-intro">
+          <p class="m-0" data-i18n="storage.tank">Village tank: <strong>15,000 L</strong></p>
+          <div class="flex flex-wrap gap-x-[2em] gap-y-1 mt-1">
+            <div class="pd-row fragment" data-fragment="1" data-i18n="storage.pd1"><span class="s-small">at 15 L/person/day →</span> <span class="pd-num" data-count-to="1000">1,000</span> <span>person-days of water</span></div>
+            <div class="pd-row fragment" data-fragment="2" data-i18n="storage.pd2"><span class="s-small">at 20 L/person/day →</span> <span class="pd-num" data-count-to="750">750</span> <span>person-days of water</span></div>
+          </div>
+        </div>
+        <div class="fragment flex flex-col gap-[0.4em]" data-fragment="3" data-widget="storage">
+          <p class="m-0" data-i18n="storage.formula"><strong>Formula for our village</strong> (<span data-bind="village.population" data-fmt="number" data-ph="N"></span> people at 20 L/day):</p>
+          <ul class="sub-bullets m-0">
+            <li data-i18n="storage.sub1">Daily need = N × 20 L</li>
+            <li data-i18n="storage.sub2">Days of storage = 15,000 ÷ (N × 20)</li>
+          </ul>
+          <div class="flex flex-wrap items-end gap-x-6 gap-y-2">
+            <div class="field">
+              <label for="in-n" data-i18n="storage.nlabel">N = number of people</label>
+              <input id="in-n" type="number" inputmode="numeric" min="0" step="1" data-input="n">
+            </div>
+            <div class="field grow max-w-[18em] pointer-coarse:hidden">
+              <label for="in-n-range" class="sr-only">N slider</label>
+              <input id="in-n-range" type="range" min="10" max="2000" step="10" data-input="n-range" aria-label="N slider">
+            </div>
+            <span class="badge badge-amber" data-part="example-badge" data-i18n="storage.badge">Example only</span>
+          </div>
+          <p class="m-0" aria-live="polite" data-i18n="storage.result"><em data-part="example-label">Example only:</em> if N = <strong data-out="n">[ ]</strong> → <strong data-out="daily">[ ]</strong> L/day → a full tank lasts <strong class="text-water-deep" data-out="days">[ ]</strong> days</p>
+        </div>
+      </div>
+      <div class="min-h-0 hidden landscape:flex items-center justify-center short:hidden">
+        <svg class="storage-tank" viewBox="0 0 200 240" role="img" aria-label="Village tank, 15,000 litres">
+          <rect class="stk-shell" x="20" y="20" width="160" height="200" rx="8"/>
+          <rect class="stk-water" data-part="stk-water" x="23" y="23" width="154" height="194" rx="6"/>
+          <text x="100" y="128" text-anchor="middle" font-size="30">15,000 L</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <aside class="notes" data-i18n="storage.notes">Replace the example with the real population as soon as it is confirmed.</aside>
+</section>
+
+<!-- ============ Pump Energy ============ -->
+<section class="slide" data-slide="10" data-id="energy" data-title="Pump Energy: How We Size the Pumps">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="energy.h">Pump Energy: How We Size the Pumps</h2>
+    <div class="slide-body flex flex-col gap-[clamp(0.5rem,2.2vmin,2rem)]">
+      <p class="m-0" data-i18n="energy.lead">Pump power comes from a standard hydraulics formula:</p>
+      <p class="formula m-0" aria-label="P equals rho times g times Q times H divided by eta"><span class="sym" data-sym="P">P</span> = <span class="sym" data-sym="rho">ρ</span> · <span class="sym" data-sym="g">g</span> · <span class="sym" data-sym="Q">Q</span> · <span class="sym" data-sym="H">H</span> / <span class="sym" data-sym="eta">η</span></p>
+      <ul class="sym-defs">
+        <li class="fragment" data-fragment="1"><span class="sd-sym">ρ</span><span data-i18n="energy.d1">= 1,000 kg/m³ (density of water)</span></li>
+        <li class="fragment" data-fragment="2"><span class="sd-sym">g</span><span data-i18n="energy.d2">= 9.81 m/s²</span></li>
+        <li class="fragment" data-fragment="3"><span class="sd-sym">Q</span><span data-i18n="energy.d3">= flow rate</span></li>
+        <li class="fragment" data-fragment="4"><span class="sd-sym">H</span><span data-i18n="energy.d4">= total lift + pipe friction losses</span></li>
+        <li class="fragment" data-fragment="5"><span class="sd-sym">η</span><span data-i18n="energy.d5">= pump efficiency</span></li>
+      </ul>
+      <div class="box-illustration fragment measure" data-fragment="6" data-i18n="energy.box">
+        <strong>Illustration only, not our final design:</strong> lifting 1 L/s up 100 m at 50% efficiency needs 1,000 × 9.81 × 0.001 × 100 ÷ 0.5 ≈ <strong>2 kW</strong>. At 1 L/s, pumping a day's 6,000 L takes 6,000 s = <strong>100 minutes</strong>.
+      </div>
+      <p class="m-0 fragment measure" data-fragment="7" data-i18n="energy.measure"><strong>Still to be measured:</strong> <span data-calc="stageHeights"></span> · <span data-calc="pipeLengths"></span> · power for each station: <a class="slide-ref" data-ref="power"></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Power for the Pumps ============ -->
+<section class="slide" data-slide="11" data-id="power" data-title="Power for the Pumps" data-scroll>
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="power.h">Power for the Pumps: Grid, Sun and Wind</h2>
+    <p class="s-lead" data-i18n="power.lead">Each station gets the power that suits its place on the mountain:</p>
+    <div class="slide-body pw-grid">
+      <div class="diagram-wrap pw-diagram min-h-0">
+        <div class="diagram" data-diagram="power" data-state="empty"></div>
+      </div>
+      <ol class="power-list">
+        <li class="power-card" data-station="1">
+          <div class="pc-head" data-i18n="power.s1">1. Water source (lower village)</div>
+          <div class="pc-chips"><span class="chip chip-grid"><i data-icon="utility-pole" class="icon"></i><span data-i18n="power.edtl">EDTL grid</span></span><span class="chip-join">+</span><span class="chip chip-sun"><i data-icon="sun" class="icon"></i><span data-i18n="power.solar">Solar</span></span><span class="chip-join" data-i18n="power.or">or</span><span class="chip chip-wind"><i data-icon="wind" class="icon"></i><span data-i18n="power.wind">Wind</span></span></div>
+          <p class="pc-why" data-i18n="power.w1">Two sources: if the EDTL (national grid) supply stops, the pump can keep running on renewable power.</p>
+        </li>
+        <li class="power-card fragment" data-fragment="1" data-station="2">
+          <div class="pc-head" data-i18n="power.s2">2. Mid-mountain station</div>
+          <div class="pc-chips"><span class="chip chip-sun"><i data-icon="sun" class="icon"></i><span data-i18n="power.solar">Solar</span></span><span class="chip-join">+</span><span class="chip chip-wind"><i data-icon="wind" class="icon"></i><span data-i18n="power.wind">Wind</span></span></div>
+          <p class="pc-why" data-i18n="power.w2">No grid connection on the mountainside: the sun powers the pumps by day, the wind whenever it blows.</p>
+        </li>
+        <li class="power-card fragment" data-fragment="2" data-station="3">
+          <div class="pc-head" data-i18n="power.s3">3. Village at the top (<span data-bind="location.village" data-ph="Village name"></span>)</div>
+          <div class="pc-chips"><span class="chip chip-grid"><i data-icon="utility-pole" class="icon"></i><span data-i18n="power.edtl">EDTL grid</span></span><span class="chip-join">+</span><span class="chip chip-sun"><i data-icon="sun" class="icon"></i><span data-i18n="power.solar">Solar</span></span></div>
+          <p class="pc-why" data-i18n="power.w3">Grid and sun share the load for distribution to households.</p>
+        </li>
+      </ol>
+      <ul class="bullets pw-bullets">
+        <li class="fragment" data-fragment="3" data-i18n="power.b1"><strong>The tanks are the battery:</strong> when there is no sun and no wind, the mid-station stops; the 2 × 5,000 L tanks and the 15,000 L village tank keep the water flowing.</li>
+        <li class="fragment" data-fragment="4" data-i18n="power.b2"><strong>Still to decide:</strong> solar or wind at the water source <span data-bind="system.sourceRenewable" data-ph="solar or wind?"></span>. Wind only pays off where the wind is strong and steady, so it must be measured on site first. Panel and pump sizes follow from the pump power <span class="whitespace-nowrap">(<a class="slide-ref" data-ref="energy"></a>)</span>.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes" data-i18n="power.notes">Electricity is what makes the system work every day: walk through the three stations, then the tanks-as-battery idea.</aside>
+</section>
+
+<!-- ============ Budget (1): Investment Cost ============ -->
+<section class="slide" data-slide="11" data-id="budget-investment" data-title="Budget (1): Investment Cost" data-scroll data-fit>
+  <div class="slide-inner">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <h2 class="s-title" data-i18n="binv.h">Budget (1): Investment Cost</h2>
+      <span class="badge" data-out="priced">[ ]</span>
+    </div>
+    <p class="s-lead" data-i18n="binv.lead">Quantities come from our plan. <strong>Prices are left blank on purpose:</strong> they must come from real supplier quotations.</p>
+    <div class="slide-body @container fit-target" data-widget="budget-investment"></div>
+  </div>
+  <aside class="notes" data-i18n="binv.notes">Get at least two quotations per major item (pumps, tanks, pipes) before presenting final numbers.</aside>
+</section>
+
+<!-- ============ Budget (2): Monthly Operating Cost ============ -->
+<section class="slide" data-slide="12" data-id="budget-operating" data-title="Budget (2): Monthly Operating Cost" data-scroll data-fit>
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="bop.h">Budget (2): Monthly Operating Cost</h2>
+    <p class="s-lead" data-i18n="bop.lead">Building the system is only half the cost. The pumps must keep running every month.</p>
+    <div class="@container fit-target" data-widget="budget-operating"></div>
+    <div class="box-note fragment measure flex gap-3 items-start" data-fragment="1">
+      <i data-icon="arrow-right" class="icon mt-1 text-water-deep"></i>
+      <p class="m-0" data-i18n="bop.note">Row 1 links directly to <a class="slide-ref" data-ref="energy"></a>: once the real pump power (kW) and daily running hours are known, the energy cost can be calculated instead of guessed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Funding ============ -->
+<section class="slide" data-slide="13" data-id="funding" data-title="Funding: Three Sources">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="funding.h">Funding: Three Sources</h2>
+    <div class="slide-body grid gap-[clamp(0.75rem,3vmin,3rem)] landscape:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] content-start">
+      <div class="flex flex-col gap-[clamp(0.4rem,1.6vmin,1.25rem)] min-w-0">
+        <ul class="bullets tight">
+          <li data-i18n="funding.b1">The project is funded from <strong>three sources</strong>:</li>
+        </ul>
+        <ol class="fund-sources">
+          <li data-i18n="funding.src1"><strong>People from Suco <span data-bind="location.suco" data-ph="Suco"></span>, Timor-Leste, who work in South Korea:</strong> their wages, sent home, pay for water for their own families and neighbours.</li>
+          <li data-i18n="funding.src2"><strong>Donors</strong> <span data-bind="funding.donor" data-ph="donor name"></span></li>
+          <li data-i18n="funding.src3"><strong>The Government of Timor-Leste (BTL)</strong></li>
+        </ol>
+        <div class="fragment flex flex-col gap-[0.35em]" data-fragment="1" data-widget="funding">
+          <p class="m-0" data-i18n="funding.q"><strong>How long will it take to collect the money?</strong></p>
+          <div class="grid grid-cols-2 items-end gap-3 max-w-[24em] sm:max-w-[40em] sm:gap-x-6">
+            <div class="field"><label for="in-w" data-i18n="funding.w">W = number of people from Suco <span data-bind="location.suco" data-ph="Suco"></span> in Korea contributing</label><input id="in-w" type="number" inputmode="numeric" min="0" step="1" data-input="w"></div>
+            <div class="field"><label for="in-c" data-i18n="funding.c">C = contribution per person per month</label><input id="in-c" type="number" inputmode="decimal" min="0" step="1" data-input="c"></div>
+          </div>
+          <ul class="sub-bullets m-0 s-small">
+            <li data-i18n="funding.sub1">Money collected per month = W × C = <strong data-out="wc">[ ]</strong></li>
+            <li data-i18n="funding.sub2">Months needed = Total investment (<a class="slide-ref" data-ref="budget-investment"></a>: <strong data-out="total">[ ]</strong>) ÷ (W × C) = <strong class="text-water-deep" data-out="months">[ ]</strong></li>
+            <li data-i18n="funding.sub3">This counts only money from Korea. Money from donors and the Government (BTL) lowers the amount still to collect, so fewer months are needed.</li>
+          </ul>
+        </div>
+        <p class="m-0 fragment s-small" data-fragment="2" data-i18n="funding.who"><strong>Who pays the monthly operating cost (<a class="slide-ref" data-ref="budget-operating"></a>)?</strong> <span data-bind="funding.operatingPaidBy" data-ph="people from the suco working in Korea / household fees in the village / both"></span></p>
+        <div class="fragment s-small flex flex-col gap-1" data-fragment="3">
+          <p class="m-0" data-i18n="funding.phases"><strong>Option: build in phases</strong> if money arrives over time: Stage 1 → Stage 2 → Stage 3, each stage started only when its budget is collected.</p>
+        </div>
+      </div>
+      <div class="min-h-0 hidden landscape:flex items-center justify-center short:hidden">
+        <svg class="fund-flow" viewBox="0 0 300 300" role="img" aria-label="Contributions flow from people of the suco working in South Korea to the village in Timor-Leste">
+          <path class="ff-path" data-part="ff-path" d="M70 56C150 56 150 196 230 196"/>
+          <circle class="ff-node" cx="70" cy="56" r="40"/>
+          <circle class="ff-node" cx="230" cy="196" r="40"/>
+          <g transform="translate(52 38) scale(1.5)" fill="none" stroke="#14598A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g>
+          <g transform="translate(212 178) scale(1.5)" fill="none" stroke="#14598A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
+          <text x="70" y="118" text-anchor="middle" data-i18n="funding.sv1">South Korea</text>
+          <text class="ff-sub" x="70" y="138" text-anchor="middle" data-i18n="funding.sv3">people from Suco <tspan data-bind="location.suco" data-ph="Suco"></tspan></text>
+          <text x="230" y="260" text-anchor="middle" data-bind="location.village" data-ph="Village name"></text>
+          <text class="ff-sub" x="230" y="280" text-anchor="middle" data-i18n="funding.sv2">Timor-Leste</text>
+          <g data-part="ff-dots"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <aside class="notes" data-i18n="funding.notes">This is the strongest point for a Korean audience: people from Suco <span data-bind="location.suco" data-ph="Suco"></span>, working in Korea, turn their work directly into water at home. Donors and the Government of Timor-Leste (BTL) complete the funding.</aside>
+</section>
+
+<!-- ============ Community Ownership & Transparency ============ -->
+<section class="slide" data-slide="14" data-id="community" data-title="Community Ownership &amp; Transparency">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="community.h">Community Ownership &amp; Transparency</h2>
+    <div class="slide-body s13-grid grid gap-[clamp(0.75rem,3vmin,3rem)] landscape:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
+      <ul class="bullets tight">
+        <li data-i18n="community.b1">Pumps break. A system without a maintenance plan fails.</li>
+        <li data-i18n="community.b2">Timor-Leste already has a structure for this: the National Directorate of Water Supply (DNSA), through its municipal offices, supports community water management groups (GMF) that operate and maintain rural systems. <a class="cite" data-src="2">[2]</a></li>
+        <li class="fragment" data-fragment="1" data-i18n="community.b3"><strong>Form or strengthen a GMF in <span data-bind="location.village" data-ph="Village name"></span>:</strong> manages the money, the operator and repairs.</li>
+        <li class="fragment" data-fragment="2" data-i18n="community.b4"><strong>One dedicated account</strong> for all contributions, with receipts for every purchase.</li>
+        <li class="fragment" data-fragment="3" data-i18n="community.b5"><strong>Regular reports to contributors from Suco <span data-bind="location.suco" data-ph="Suco"></span> in Korea:</strong> money received, money spent, photos of progress.</li>
+        <li class="fragment" data-fragment="4" data-i18n="community.b6"><strong>Trained local operators</strong> for basic pump maintenance.</li>
+        <li class="fragment" data-fragment="5" data-i18n="community.b7"><strong>Written agreement with the source village</strong>, since the water comes from their land.</li>
+      </ul>
+      <div class="s13-aside hidden landscape:flex flex-col gap-[clamp(0.6rem,2.4vmin,2rem)] short:hidden min-w-0">
+        <div class="chain chain-v" aria-label="DNSA, through its municipal offices, supports the GMF">
+          <span class="chain-node"><i data-icon="landmark" class="icon"></i>DNSA</span><i data-icon="arrow-down" class="icon"></i>
+          <span class="chain-node" data-i18n="community.n2"><i data-icon="building-2" class="icon"></i>Municipal office</span><i data-icon="arrow-down" class="icon"></i>
+          <span class="chain-node"><i data-icon="users" class="icon"></i>GMF</span>
+        </div>
+        <ol class="loop" aria-label="How contributions are handled">
+          <li class="fragment" data-fragment="2" data-i18n="community.l1"><i data-icon="hand-coins" class="icon"></i>Contributors from Suco <span data-bind="location.suco" data-ph="Suco"></span>, in Korea</li>
+          <li class="fragment" data-fragment="2" data-i18n="community.l2"><i data-icon="wallet" class="icon"></i>One dedicated account</li>
+          <li class="fragment" data-fragment="2" data-i18n="community.l3"><i data-icon="receipt" class="icon"></i>Receipts for every purchase</li>
+          <li class="fragment" data-fragment="3" data-i18n="community.l4"><i data-icon="file-text" class="icon"></i>Reports back to contributors</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Expected Impact ============ -->
+<section class="slide" data-slide="15" data-id="impact" data-title="Expected Impact">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="impact.h">Expected Impact</h2>
+    <ul class="slide-body impact content-start sm:grid-cols-2 3xl:grid-cols-4 3xl:gap-16" data-part="impact">
+      <li><i data-icon="house" class="icon"></i><span data-i18n="impact.i1">Water close to home instead of <span data-bind="village.walkingTimeDistance" data-ph="current walking time / distance"></span></span></li>
+      <li><i data-icon="clock" class="icon"></i><span data-i18n="impact.i2">Time saved, especially for <span data-bind="village.whoCarriesWater" data-ph="who carries the water today"></span></span></li>
+      <li><i data-icon="heart-pulse" class="icon"></i><span data-i18n="impact.i3">Better hygiene and health from having enough water</span></li>
+      <li><i data-icon="mountain" class="icon"></i><span data-i18n="impact.i4">A model other mountain villages in Timor-Leste with the same "water below, people above" problem could copy, including the idea of people from the community working abroad funding it</span></li>
+    </ul>
+  </div>
+  <aside class="notes" data-i18n="impact.notes">Only claim impacts that the village situation can back up.</aside>
+</section>
+
+<!-- ============ Next Steps & Closing ============ -->
+<section class="slide" data-slide="16" data-id="closing" data-title="Next Steps &amp; Closing">
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="closing.h">Next Steps &amp; Closing</h2>
+    <div class="slide-body grid gap-[clamp(0.75rem,3vmin,3rem)] landscape:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div class="relative">
+        <ol class="timeline" data-part="timeline">
+          <li data-i18n="closing.s1">Site survey: measure heights, distances and the source's flow</li>
+          <li data-i18n="closing.s2">Confirm population and daily water demand</li>
+          <li data-i18n="closing.s3">Final pump and pipe sizing</li>
+          <li data-i18n="closing.s4">Collect supplier quotations and complete the budget</li>
+          <li data-i18n="closing.s5">Agree on contributions with people from Suco <span data-bind="location.suco" data-ph="Suco"></span> working in Korea</li>
+          <li data-i18n="closing.s6">Agreement with the source village + form or strengthen the GMF</li>
+          <li data-i18n="closing.s7">Construction and operator training</li>
+        </ol>
+      </div>
+      <div class="fragment flex flex-col gap-[clamp(0.5rem,2vmin,1.5rem)] justify-center" data-fragment="1">
+        <svg class="climb hidden landscape:block short:hidden max-h-[30vh]" viewBox="0 0 400 160" aria-hidden="true">
+          <path class="ground" d="M0 160V150L120 120L220 70L330 24H400V160Z"/>
+          <path class="flow" data-part="climb-flow" pathLength="1" d="M10 140L120 110L220 60L330 16H392"/>
+          <path data-part="climb-drop" d="M0 -10c0 0-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z" fill="#1F77B4" transform="translate(10 136)"/>
+        </svg>
+        <blockquote class="quote" data-i18n="closing.quote">“Water flows downhill. Our job is to help it climb.”</blockquote>
+        <p class="thanks m-0" data-i18n="closing.thanks">Thank you · Gamsahamnida · Obrigadu</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Open Questions ============ -->
+<section class="slide" data-slide="17" data-id="questions" data-title="Before Finalizing: Open Questions" data-scroll data-fit>
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="questions.h">Before Finalizing: Open Questions</h2>
+    <div class="slide-body s16-grid grid gap-[clamp(0.75rem,3vmin,3rem)] landscape:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] content-start fit-target">
+      <ol class="qlist">
+        <li data-i18n="questions.q1"><strong>Distribution at the top:</strong> If the 15,000 L tank is placed at the highest point in the village, water can reach houses <strong>by gravity</strong>, and the 3 pumps may only be needed for houses above the tank. Keep the 3 pumps, or present gravity distribution as an option?</li>
+        <li data-i18n="questions.q2"><strong>Power at the water source:</strong> solar or wind, next to the EDTL grid? Wind needs a strong, steady wind, measured on site first. This affects the investment cost.</li>
+        <li data-i18n="questions.q3"><strong>Source capacity:</strong> Can the source supply enough water every day without leaving the lower village short?</li>
+        <li data-i18n="questions.q4"><strong>Water treatment:</strong> Is the source safe to drink, or is filtering or chlorination needed?</li>
+        <li data-i18n="questions.q5"><strong>Contributions:</strong> Are the contributions from people of Suco <span data-bind="location.suco" data-ph="Suco"></span> in Korea donations or shares? Who in the village receives and manages the money?</li>
+      </ol>
+      <div class="s16-data fragment flex flex-col gap-2 min-w-0" data-fragment="1">
+        <h3 class="m-0 s-body font-bold" data-i18n="questions.data">Data Still Needed</h3>
+        <div class="@container" data-widget="checklist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Sources ============ -->
+<section class="slide" data-slide="18" data-id="sources" data-title="Sources" data-scroll data-fit>
+  <div class="slide-inner">
+    <h2 class="s-title" data-i18n="sources.h">Sources</h2>
+    <ol class="sources slide-body fit-target">
+      <li id="src-1"><span class="src-n">[1]</span><span>World Bank (2018). New report on Timor-Leste's water sector can guide future investments (press release, 15 May 2018). <span class="src-url">worldbank.org/en/news/press-release/2018/05/15/new-report-on-timor-lestes-water-sector-can-guide-future-investments</span></span></li>
+      <li id="src-2"><span class="src-n">[2]</span><span>DFAT (2016). Social Audit for Rural Water Supply Services in Timor-Leste. <span class="src-url">dfat.gov.au/sites/default/files/timor-leste-social-audit-rural-water-supply-services-report.docx</span></span></li>
+      <li id="src-3"><span class="src-n">[3]</span><span>Gravity flow water supply system (rural water supply course material). <span class="src-url">slideshare.net/slideshow/chapter-9-gravity-flow-water-supply-system/51942724</span></span></li>
+      <li id="src-4"><span class="src-n">[4]</span><span>Sphere Standards, Water supply standard: access and water quantity. <span class="src-url">interactive.spherestandards.org</span>; Sphere introduction slides (2024), <span class="src-url">spherestandards.org</span></span></li>
+      <li id="src-5"><span class="src-n">[5]</span><span>Wilo, Booster Pumping Station. <span class="src-url">wilo.com/in/en/Business-Unit/Water-Management/Water-Supply/Booster-Pumping-Station.html</span></span></li>
+      <li id="src-6"><span class="src-n">[6]</span><span>Grundfos, Elevating water distribution in the United Arab Emirates (case study). <span class="src-url">grundfos.com/in/learn/cases/elevating-water-distribution-in-the-united-arab-emirates</span></span></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<nav class="controls" aria-label="Slide controls">
+  <button type="button" class="ctl ctl-nav" data-action="prev" aria-label="Previous slide"><i data-icon="chevron-left" class="icon"></i><span class="pointer-fine:hidden" data-ui="prevShort">Prev</span></button>
+  <span class="counter" aria-live="polite">1 / 18</span>
+  <button type="button" class="ctl ctl-desktop" data-action="overview" aria-label="Overview of all slides (O)"><i data-icon="layout-grid" class="icon"></i></button>
+  <button type="button" class="ctl ctl-lang" data-action="lang" aria-label="Language: switch to Korean (L)"><span class="lang-opt" data-l="en">EN</span><span class="lang-opt" data-l="ko" lang="ko">한국어</span></button>
+  <button type="button" class="ctl" data-action="fullscreen" aria-label="Fullscreen (F)" hidden><i data-icon="maximize" class="icon"></i></button>
+  <button type="button" class="ctl ctl-nav" data-action="next" aria-label="Next slide"><span class="pointer-fine:hidden" data-ui="nextShort">Next</span><i data-icon="chevron-right" class="icon"></i></button>
+</nav>
+
+<div class="overview" role="dialog" aria-modal="true" aria-label="All slides">
+  <h2 data-ui="ovHead">All slides: choose one, or press Esc to close</h2>
+  <ol class="overview-grid"></ol>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/icons.js"></script>
+<script src="vendor/anime.umd.min.js"></script>
+<script src="js/bind.js"></script>
+<script src="js/diagram.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/notes-sync.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>

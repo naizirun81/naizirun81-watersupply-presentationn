@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculation tests</title>
+<style>
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #123B5C; margin: 2rem; }
+  table { border-collapse: collapse; width: 100%; max-width: 60rem; }
+  td, th { border-bottom: 1px solid #C9D6E2; padding: 0.4rem 0.6rem; text-align: left; font-size: 0.95rem; }
+  .pass { color: #19703a; font-weight: 700; }
+  .fail { color: #B42318; font-weight: 700; }
+  #summary { font-size: 1.3rem; font-weight: 700; margin: 1rem 0; }
+  code { font-size: 0.9rem; }
+</style>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/i18n.js"></script>
+</head>
+<body>
+<h1>Calculation tests (js/calc.js, js/i18n.js)</h1>
+<div id="summary"></div>
+<table><thead><tr><th>Call</th><th>Expected</th><th>Got</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+(function () {
+  'use strict';
+  var C = window.Calc;
+  var initial = JSON.parse(JSON.stringify(window.DATA)); // missingFields must see the shipped (empty) data shape
+  // Use a pristine copy where unknowns are null, whatever the editor has filled in already.
+  function blank(d) {
+    var c = JSON.parse(JSON.stringify(d));
+    c.location.village = null; c.village.population = null; c.funding.workers = null; c.system.sourceRenewable = null;
+    return c;
+  }
+  var cases = [
+    ['totalStorage()', function () { return C.totalStorage(); }, 25000],
+    ['personDays(15000, 15)', function () { return C.personDays(15000, 15); }, 1000],
+    ['personDays(15000, 20)', function () { return C.personDays(15000, 20); }, 750],
+    ['storageDays(15000, 300, 20)', function () { return C.storageDays(15000, 300, 20); }, 2.5],
+    ['storageDays(15000, null, 20)', function () { return C.storageDays(15000, null, 20); }, null],
+    ['storageDays(15000, 0, 20)', function () { return C.storageDays(15000, 0, 20); }, null],
+    ['storageDays(15000, -5, 20)', function () { return C.storageDays(15000, -5, 20); }, null],
+    ['storageDays(15000, "abc", 20)', function () { return C.storageDays(15000, 'abc', 20); }, null],
+    ['pumpPowerW(1000, 9.81, 0.001, 100, 0.5)', function () { return C.pumpPowerW(1000, 9.81, 0.001, 100, 0.5); }, 1962, 0.001],
+    ['pumpPowerW(1000, 9.81, 0.001, 100, 0)', function () { return C.pumpPowerW(1000, 9.81, 0.001, 100, 0); }, null],
+    ['subtotal(2, null)', function () { return C.subtotal(2, null); }, null],
+    ['subtotal(2, 50)', function () { return C.subtotal(2, 50); }, 100],
+    ['groupTotal([{qty:1,unitPrice:10},{qty:2,unitPrice:null}])', function () { return C.groupTotal([{ qty: 1, unitPrice: 10 }, { qty: 2, unitPrice: null }]); }, null],
+    ['groupTotal([{qty:1,unitPrice:10},{qty:2,unitPrice:5}])', function () { return C.groupTotal([{ qty: 1, unitPrice: 10 }, { qty: 2, unitPrice: 5 }]); }, 20],
+    ['monthsNeeded(1200, 4, 100)', function () { return C.monthsNeeded(1200, 4, 100); }, 3],
+    ['monthsNeeded(1200, 0, 100)', function () { return C.monthsNeeded(1200, 0, 100); }, null],
+    ['monthsNeeded(null, 4, 100)', function () { return C.monthsNeeded(null, 4, 100); }, null],
+    ['missingFields() on initial data includes location.village, village.population, funding.workers', function () {
+      var m = C.missingFields(blank(initial));
+      return ['location.village', 'village.population', 'funding.workers'].every(function (p) { return m.indexOf(p) >= 0; });
+    }, true],
+    ['missingFields() no longer asks for an event or a date (date is automatic)', function () {
+      var m = C.missingFields(blank(initial));
+      return m.indexOf('meta.event') < 0 && m.indexOf('meta.date') < 0;
+    }, true],
+    ['presenter is Ray Silva', function () { return initial.meta.presenter; }, 'Ray Silva'],
+    ['formatDate(12 Dec 2026, en)', function () { return I18n.formatDate(new Date(2026, 11, 12), 'en'); }, '12 December 2026'],
+    ['formatDate(12 Dec 2026, ko)', function () { return I18n.formatDate(new Date(2026, 11, 12), 'ko'); }, '2026년 12월 12일'],
+    ['every budget item has a Korean name', function () {
+      return initial.budget.investment.every(function (it) { return I18n.hasKoItem(it.no); });
+    }, true],
+    ['I18n.t fills values', function () { return I18n.t('pumpN', { n: 2, s: 'x' }); }, I18n.lang() === 'ko' ? '펌프 2: x' : 'Pump 2: x'],
+    ['investmentTotal() is null while prices are missing', function () {
+      var d = blank(initial); d.budget.investment[0].unitPrice = null; return C.investmentTotal(d);
+    }, null],
+    ['investmentTotal() with every item priced at 1 per unit, 10 % contingency', function () {
+      var d = JSON.parse(JSON.stringify(initial));
+      d.system.stage1.pipeLengthM = 100; d.system.stage2.pipeLengthM = 50;
+      d.budget.investment.forEach(function (it) { if (it.qty === null && !it.qtyFrom) it.qty = 1; it.unitPrice = 1; });
+      d.budget.contingencyPct = 10;
+      // qty: 1+2+3+2+1+150(pipes)+1+1+1 + 2(EDTL)+2(solar)+1(mid wind)+1(solar or wind) + 3+1+1+1 + 1+1 = 176; ×1.10 = 193.6
+      return Math.round(C.investmentTotal(d) * 100) / 100;
+    }, 193.6],
+    ['rows to complete = items + contingency = 20', function () { return initial.budget.investment.length + 1; }, 20],
+    ['power rows: EDTL ×2, solar ×2, mid-station wind ×1, solar or wind ×1', function () { var b = initial.budget.investment; return [b[9].qty, b[10].qty, b[11].qty, b[12].qty].join(','); }, '2,2,1,1'],
+    ['place names filled: Omelai, Molop, Bobonaro', function () { var l = initial.location; return [l.village, l.suco, l.municipality].join(', '); }, 'Omelai, Molop, Bobonaro']
+  ];
+  var pass = 0, rows = '';
+  cases.forEach(function (c) {
+    var got, ok;
+    try { got = c[1](); } catch (e) { got = 'Error: ' + e.message; }
+    if (typeof c[3] === 'number' && typeof got === 'number') ok = Math.abs(got - c[2]) <= c[3];
+    else ok = got === c[2];
+    if (ok) pass++;
+    rows += '<tr><td><code>' + c[0] + '</code></td><td>' + JSON.stringify(c[2]) + '</td><td>' + JSON.stringify(got) + '</td><td class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? 'PASS' : 'FAIL') + '</td></tr>';
+  });
+  document.getElementById('rows').innerHTML = rows;
+  var s = document.getElementById('summary');
+  s.textContent = pass + ' / ' + cases.length + ' passed';
+  s.className = pass === cases.length ? 'pass' : 'fail';
+  document.documentElement.setAttribute('data-result', pass === cases.length ? 'pass' : 'fail');
+  document.documentElement.setAttribute('data-passed', pass + '/' + cases.length);
+})();
+</script>
+</body>
+</html>

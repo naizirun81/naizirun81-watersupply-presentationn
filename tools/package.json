@@ -1,0 +1,17 @@
+{
+  "name": "water-presentation-tools",
+  "private": true,
+  "scripts": {
+    "build:css": "node build-css.js",
+    "watch:css": "node build-css.js --watch",
+    "serve": "node ../serve.js",
+    "qa": "node qa.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "animejs": "^4.5.0",
+    "lucide-static": "^1.90.0",
+    "playwright-core": "^1.66.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

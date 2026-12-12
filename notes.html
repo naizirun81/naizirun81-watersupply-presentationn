@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker notes · Bringing Water Up the Mountain</title>
+<style>
+  :root { --navy: #123B5C; --soft: #3D5A73; --water: #1F77B4; --light: #EAF3FA; --line: #C9D6E2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif; color: var(--navy); background: #fff; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .pos { font-size: 1.1rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .timer { font-size: 2.4rem; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  button { font: inherit; font-size: 1rem; padding: 0.5rem 0.9rem; min-height: 44px; border-radius: 0.5rem; border: 1.5px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
+  button:hover { border-color: var(--water); }
+  main { padding: 1.5rem; display: grid; gap: 1.5rem; }
+  h1 { margin: 0; font-size: 2rem; line-height: 1.15; letter-spacing: -0.015em; }
+  .frag { color: var(--soft); font-size: 1rem; margin-top: 0.3rem; }
+  .notes { font-size: 1.6rem; line-height: 1.45; background: var(--light); padding: 1rem 1.2rem; border-radius: 0.5rem; max-width: 40em; }
+  .notes.empty { background: none; color: var(--soft); font-size: 1.1rem; padding: 0; }
+  .notes-en { font-size: 1.15rem; line-height: 1.45; color: var(--soft); border-left: 3px solid var(--line); padding: 0.2rem 0 0.2rem 1rem; max-width: 48em; }
+  .notes-en span { display: block; font-size: 0.85rem; font-weight: 650; margin-bottom: 0.2rem; }
+  :lang(ko) .notes, :lang(ko) h1 { word-break: keep-all; line-break: strict; }
+  .next { color: var(--soft); font-size: 1.15rem; }
+  .next b { color: var(--navy); }
+  .wait { color: var(--soft); }
+  .row { display: flex; gap: 0.5rem; align-items: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="pos" id="pos">Waiting for the presentation…</div>
+  <div class="row">
+    <span class="timer" id="timer" aria-live="off">00:00</span>
+    <button type="button" id="pause">Pause</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <div class="row">
+    <button type="button" id="prev">← Previous</button>
+    <button type="button" id="next">Next →</button>
+  </div>
+</header>
+<main>
+  <div>
+    <h1 id="title">Speaker notes</h1>
+    <div class="frag" id="frag"></div>
+  </div>
+  <div class="notes empty" id="notes">Keep this window open beside the presentation. It follows the slide you are on.</div>
+  <div class="notes-en" id="notes-en" lang="en" hidden><span>English original</span><p id="notes-en-text" style="margin:0"></p></div>
+  <div class="next" id="next-title"></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var opener = window.opener;
+  var start = Date.now(), paused = false, pausedAt = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var L = {
+    en: { pause: 'Pause', resume: 'Resume', reset: 'Reset', prev: '← Previous', next: 'Next →', slide: 'Slide', step: 'Step {a} of {b}',
+      none: 'No speaker note for this slide in the material.', nextSlide: 'Next slide: ', last: 'This is the last slide.', notes: 'Notes', en: 'English original' },
+    ko: { pause: '일시정지', resume: '계속', reset: '초기화', prev: '← 이전', next: '다음 →', slide: '슬라이드', step: '{b}단계 중 {a}단계',
+      none: '이 슬라이드에는 발표자 노트가 없습니다.', nextSlide: '다음 슬라이드: ', last: '마지막 슬라이드입니다.', notes: '노트', en: '영어 원문 (English original)' }
+  };
+  var lang = 'en';
+  function tr(k) { return (L[lang] || L.en)[k]; }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var ms = paused ? pausedAt - start : Date.now() - start;
+    var s = Math.floor(ms / 1000);
+    $('timer').textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+  }
+  setInterval(tick, 250);
+  $('pause').addEventListener('click', function () {
+    if (paused) { start += Date.now() - pausedAt; paused = false; this.textContent = tr('pause'); }
+    else { pausedAt = Date.now(); paused = true; this.textContent = tr('resume'); }
+  });
+  $('reset').addEventListener('click', function () { start = Date.now(); pausedAt = start; tick(); });
+
+  function nav(dir) { if (opener && !opener.closed) opener.postMessage({ type: 'notes-nav', dir: dir }, '*'); }
+  $('prev').addEventListener('click', function () { nav('prev'); });
+  $('next').addEventListener('click', function () { nav('next'); });
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); nav('next'); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); nav('prev'); }
+  });
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type !== 'deck-state' || !d.state) return;
+    var s = d.state;
+    lang = s.lang === 'ko' ? 'ko' : 'en';
+    document.documentElement.lang = lang;
+    $('pause').textContent = tr(paused ? 'resume' : 'pause');
+    $('reset').textContent = tr('reset');
+    $('prev').textContent = tr('prev');
+    $('next').textContent = tr('next');
+    $('pos').textContent = tr('slide') + ' ' + s.slide + ' / ' + s.total;
+    $('title').textContent = s.title;
+    $('frag').textContent = s.fragMax > 0 ? tr('step').replace('{a}', s.frag).replace('{b}', s.fragMax) : '';
+    var n = $('notes');
+    if (s.notes) { n.textContent = s.notes; n.classList.remove('empty'); }
+    else { n.textContent = tr('none'); n.classList.add('empty'); }
+    // Korean mode: the English original of the note, underneath
+    $('notes-en').hidden = !s.notesEn;
+    $('notes-en').querySelector('span').textContent = tr('en');
+    $('notes-en-text').textContent = s.notesEn || '';
+    $('next-title').textContent = s.nextTitle ? tr('nextSlide') : tr('last');
+    if (s.nextTitle) { var b = document.createElement('b'); b.textContent = s.nextTitle; $('next-title').appendChild(b); }
+    document.title = tr('notes') + ': ' + s.slide + ' / ' + s.total;
+  });
+
+  if (opener) opener.postMessage({ type: 'notes-hello' }, '*');
+  else $('notes').textContent = 'Open this window from the presentation by pressing S.';
+})();
+</script>
+</body>
+</html>
